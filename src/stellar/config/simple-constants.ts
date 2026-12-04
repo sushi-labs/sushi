@@ -2,7 +2,7 @@ import type { StellarContractAddress } from '../address.js'
 import { StellarChainId } from '../chain/chains.js'
 
 export const stellarNativeAddress =
-  'CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' as const satisfies StellarContractAddress
+  'CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA' as const satisfies StellarContractAddress
 
 export const SUSHISWAP_V3_FACTORY_ADDRESS: Record<
   StellarChainId,
