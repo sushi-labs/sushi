@@ -1,5 +1,11 @@
 # sushi
 
+## 7.7.1
+
+### Patch Changes
+
+- [#567](https://github.com/sushi-labs/sushi/pull/567) [`8b36a52`](https://github.com/sushi-labs/sushi/commit/8b36a52ead45dacdcad7901e04114b81473f9310) Thanks [@LufyCZ](https://github.com/LufyCZ)! - Return the XLM Stellar Asset Contract from `getNativeAddress` for Stellar instead of the placeholder. XLM remains a `StellarToken` with its existing address-based ID. Callers that opt in to `translateNative` now get `-4:NATIVE` for the SAC.
+
 ## 7.7.0
 
 ### Minor Changes
