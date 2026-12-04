@@ -1,9 +1,9 @@
 import { StellarChainId } from '../../../chain/chains.js'
 import { StellarToken } from '../../../currency/token.js'
+import { stellarNativeAddress } from '../../simple-constants.js'
 
 export const STELLAR_XLM_ADDRESS = {
-  [StellarChainId.STELLAR]:
-    'CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA',
+  [StellarChainId.STELLAR]: stellarNativeAddress,
 } as const
 
 export const STELLAR_XLM: Record<StellarChainId, StellarToken> = {
