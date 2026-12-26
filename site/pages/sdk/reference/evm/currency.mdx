@@ -9,7 +9,7 @@ The EVM currency module provides concrete currency classes for EVM chains.
 | `EvmToken` | EVM ERC-20-like token class. |
 | `EvmNative` | EVM native asset class. |
 | `EvmCurrency` | EVM token/native union. |
-| `EvmAddress`, `EvmTxHash` | EVM address/hash types. |
+| `EvmAddress`, `EvmTxHash` | EVM address/hash types. `EvmAddress<'n'>` is a normalized (lowercase) address, a bare `EvmAddress` has unknown casing. |
 | `isEvmAddress` | Address type guard. |
 | `EvmTokenOrigin` | Optional token origin metadata. |
 | `serializedEvmTokenSchema`, `serializedEvmNativeSchema`, `serializedEvmCurrencySchema` | Zod schemas. |

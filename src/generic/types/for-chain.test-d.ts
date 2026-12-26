@@ -163,9 +163,9 @@ describe('generic/types/for-chain.ts types', () => {
     })
 
     it('should use Stellar addresses in Stellar ids', () => {
-      expectTypeOf<StellarID>().toEqualTypeOf<`${StellarChainId}:${StellarAddress}`>()
+      expectTypeOf<StellarID>().toEqualTypeOf<`${StellarChainId}:${StellarAddress<'n'>}`>()
       expectTypeOf<StellarID<true>>().toEqualTypeOf<
-        `${StellarChainId}:${StellarAddress}` | `${StellarChainId}:NATIVE`
+        `${StellarChainId}:${StellarAddress<'n'>}` | `${StellarChainId}:NATIVE`
       >()
     })
   })

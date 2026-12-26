@@ -1,5 +1,5 @@
-import type { Address } from 'viem'
 import { EvmChainId } from '../../chain/index.js'
+import type { EvmAddress } from '../../currency/token.js'
 
 export const RED_SNWAPPER_SUPPORTED_CHAIN_IDS = [
   EvmChainId.ETHEREUM,
@@ -54,10 +54,13 @@ export const RED_SNWAPPER_SUPPORTED_CHAIN_IDS = [
 export type RedSnwapperChainId =
   (typeof RED_SNWAPPER_SUPPORTED_CHAIN_IDS)[number]
 
-export const RED_SNWAPPER_ADDRESS: Record<RedSnwapperChainId, Address> = {
+export const RED_SNWAPPER_ADDRESS: Record<
+  RedSnwapperChainId,
+  EvmAddress<'n'>
+> = {
   [EvmChainId.ETHEREUM]: '0xac4c6e212a361c968f1725b4d055b47e63f80b75',
   [EvmChainId.ARBITRUM]: '0xac4c6e212a361c968f1725b4d055b47e63f80b75',
-  [EvmChainId.ARC]: '0xE52abd50ad151ecDf56427effD715E703696a6B1',
+  [EvmChainId.ARC]: '0xe52abd50ad151ecdf56427effd715e703696a6b1',
   [EvmChainId.OPTIMISM]: '0xac4c6e212a361c968f1725b4d055b47e63f80b75',
   [EvmChainId.BASE]: '0xac4c6e212a361c968f1725b4d055b47e63f80b75',
   [EvmChainId.POLYGON]: '0xac4c6e212a361c968f1725b4d055b47e63f80b75',

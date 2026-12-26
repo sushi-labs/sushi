@@ -4,6 +4,6 @@ import type { EvmID } from '../id.js'
 
 export type SteerVaultId = {
   id: EvmID
-  address: EvmAddress
+  address: EvmAddress<'n'>
   chainId: SushiSwapV3ChainId
 }

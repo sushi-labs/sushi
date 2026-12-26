@@ -11,11 +11,11 @@ export const LAUNCHPAD_V1_FACTORY_ADDRESSES = Object.fromEntries(
     chainId,
     factories.map(({ address }) => address),
   ]),
-) as unknown as Record<LaunchpadV1ChainId, EvmAddress[]>
+) as unknown as Record<LaunchpadV1ChainId, EvmAddress<'n'>[]>
 
 export const LAUNCHPAD_V2_FACTORY_ADDRESSES = Object.fromEntries(
   Object.entries(LAUNCHPAD_V2_FACTORIES).map(([chainId, factories]) => [
     chainId,
     factories.map(({ address }) => address),
   ]),
-) as unknown as Record<LaunchpadV2ChainId, EvmAddress[]>
+) as unknown as Record<LaunchpadV2ChainId, EvmAddress<'n'>[]>

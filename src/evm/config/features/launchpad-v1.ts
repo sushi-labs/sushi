@@ -1,5 +1,5 @@
-import type { Address } from 'viem'
 import { EvmChainId } from '../../chain/index.js'
+import type { EvmAddress } from '../../currency/token.js'
 
 export const LAUNCHPAD_V1_SUPPORTED_CHAIN_IDS = [EvmChainId.ROBINHOOD] as const
 
@@ -14,7 +14,7 @@ export const isLaunchpadV1ChainId = (
   LAUNCHPAD_V1_SUPPORTED_CHAIN_IDS.includes(chainId as LaunchpadV1ChainId)
 
 export type LaunchpadV1FactoryConfig = {
-  readonly address: Address
+  readonly address: EvmAddress<'n'>
   readonly deploymentBlock: bigint
 }
 

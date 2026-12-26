@@ -1,4 +1,3 @@
-import type { Address } from 'viem'
 import { describe, expect, expectTypeOf, it } from 'vitest'
 import * as sushiSwapV4CLPoolManagerAbi from '../../abi/sushiSwapV4CLPoolManagerAbi/index.js'
 import * as sushiSwapV4CLPoolManagerOwnerAbi from '../../abi/sushiSwapV4CLPoolManagerOwnerAbi/index.js'
@@ -9,6 +8,7 @@ import * as sushiSwapV4CLQuoterAbi from '../../abi/sushiSwapV4CLQuoterAbi/index.
 import * as sushiSwapV4CLTickLensAbi from '../../abi/sushiSwapV4CLTickLensAbi/index.js'
 import * as sushiSwapV4VaultAbi from '../../abi/sushiSwapV4VaultAbi/index.js'
 import { EvmChainId, getEvmChainById } from '../../chain/index.js'
+import type { EvmAddress } from '../../currency/token.js'
 import {
   isSushiSwapChainId,
   SUSHISWAP_SUPPORTED_CHAIN_IDS,
@@ -89,7 +89,9 @@ describe('SushiSwap V4 configuration', () => {
 
   it('matches the verified deployment address on every supported chain', () => {
     for (const [addresses, expectedAddress] of ADDRESS_MAPS) {
-      expectTypeOf(addresses[EvmChainId.UNICHAIN]).toEqualTypeOf<Address>()
+      expectTypeOf(addresses[EvmChainId.UNICHAIN]).toEqualTypeOf<
+        EvmAddress<'n'>
+      >()
       expect(
         Object.keys(addresses)
           .map(Number)

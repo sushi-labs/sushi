@@ -3,5 +3,6 @@
   "js/ts.preferences.autoImportFileExcludePatterns": ["/src/**/index.ts"],
   "editor.codeActionsOnSave": {
     "source.fixAll": "always"
-  }
+  },
+  "js/ts.tsdk.path": "node_modules/@typescript/native"
 }

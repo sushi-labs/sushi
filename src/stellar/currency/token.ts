@@ -1,6 +1,6 @@
 import * as z from 'zod'
 import type { CurrencyMetadata } from '../../generic/currency/currency.js'
-import { createSerializedTokenSchema } from '../../generic/currency/serialized-token.js'
+import { createNormalizedTokenSchema } from '../../generic/currency/serialized-token.js'
 import { Token } from '../../generic/currency/token.js'
 import {
   isStellarAccountAddress,
@@ -13,9 +13,9 @@ import { normalizeStellarAddress } from '../utils/normalize-address.js'
 
 export class StellarToken<
   TMetadata extends CurrencyMetadata = Record<string, unknown>,
-> extends Token<StellarChainId, StellarContractAddress, TMetadata> {
+> extends Token<StellarChainId, StellarContractAddress<'n'>, TMetadata> {
   public readonly origin: string | undefined
-  public readonly issuer: StellarAccountAddress | undefined
+  public readonly issuer: StellarAccountAddress<'n'> | undefined
 
   constructor({
     issuer,
@@ -67,15 +67,18 @@ export const serializedStellarTokenSchema = <
 }: {
   metadata?: z.ZodType<TMetadata>
 } = {}) =>
-  createSerializedTokenSchema({
+  createNormalizedTokenSchema({
     isChainId: isStellarChainId,
     isAddress: isStellarContractAddress,
+    normalizeAddress: normalizeStellarAddress<StellarContractAddress>,
     metadata,
     extra: {
       issuer: z
         .string()
         .refine(isStellarAccountAddress)
-        .transform((value) => value as StellarAccountAddress)
+        .transform((value) =>
+          normalizeStellarAddress(value as StellarAccountAddress),
+        )
         .optional(),
     },
   })

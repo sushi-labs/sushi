@@ -1,8 +1,9 @@
 import { EvmChainId } from '../../chain/index.js'
+import type { EvmAddress } from '../../currency/token.js'
 
 export const UNISWAP_V2_FACTORY_ADDRESS: Record<
   UniswapV2ChainId,
-  `0x${string}`
+  EvmAddress<'n'>
 > = {
   [EvmChainId.ETHEREUM]: '0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f',
   [EvmChainId.OPTIMISM]: '0x0c3c1c532f1e39edf36be9fe0be1410313e074bf',
@@ -17,7 +18,7 @@ export const UNISWAP_V2_FACTORY_ADDRESS: Record<
   [EvmChainId.XLAYER]: '0xdf38f24fe153761634be942f9d859f3dba857e95',
   [EvmChainId.ROBINHOOD]: '0x8bceaa40b9acdfaedf85adf4ff01f5ad6517937f',
   [EvmChainId.MEGAETH]: '0xbf56488c857a881ae7e3bed27cf99c10a7ab7e50',
-  [EvmChainId.ARC]: '0x89e5DB8B5aA49aA85AC63f691524311AEB649eba',
+  [EvmChainId.ARC]: '0x89e5db8b5aa49aa85ac63f691524311aeb649eba',
 }
 
 export const UNISWAP_V2_INIT_CODE_HASH =

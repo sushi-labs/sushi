@@ -64,7 +64,7 @@ describe('generic/currency/currency.ts types', () => {
 
       expectTypeOf(
         evmMockToken.id,
-      ).toEqualTypeOf<`${EvmChainId}:${EvmAddress}`>()
+      ).toEqualTypeOf<`${EvmChainId}:${EvmAddress<'n'>}`>()
     })
 
     it('should return the correct id for SvmToken', () => {
@@ -385,7 +385,7 @@ describe('generic/currency/currency.ts types', () => {
 
       expectTypeOf(getChainIdAddressFromId(extendedCurrency.id)).toEqualTypeOf<{
         chainId: EvmChainId
-        address: `${EvmAddress}-${EvmAddress}` | EvmAddress | 'NATIVE'
+        address: `${EvmAddress}-${EvmAddress}` | EvmAddress<'n'> | 'NATIVE'
       }>
     })
   })
@@ -397,7 +397,7 @@ describe('generic/currency/currency.ts types', () => {
 
         expectTypeOf<DefaultSerializedEvmToken>().toEqualTypeOf<{
           chainId: EvmChainId
-          address: EvmAddress
+          address: EvmAddress<'n'>
           symbol: string
           name: string
           decimals: number
@@ -449,7 +449,7 @@ describe('generic/currency/currency.ts types', () => {
 
         expectTypeOf<InferredType>().toEqualTypeOf<{
           chainId: EvmChainId
-          address: EvmAddress
+          address: EvmAddress<'n'>
           symbol: string
           name: string
           decimals: number
@@ -473,7 +473,7 @@ describe('generic/currency/currency.ts types', () => {
 
         expectTypeOf<InferredType>().toEqualTypeOf<{
           chainId: EvmChainId
-          address: EvmAddress
+          address: EvmAddress<'n'>
           symbol: string
           name: string
           decimals: number

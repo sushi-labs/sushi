@@ -4,6 +4,6 @@ import type { EvmAddress } from '../currency/token.js'
 
 export type EvmID<TIncludeNative extends boolean = false> = ID<
   EvmChainId,
-  EvmAddress,
+  EvmAddress<'n'>,
   TIncludeNative
 >

@@ -33,6 +33,7 @@ import type {
 import type { SvmID } from '../../svm/types/id.js'
 import type { ChainId } from '../chain/chains.js'
 import type { CurrencyMetadata } from '../currency/currency.js'
+import type { AddressCasing } from './address-casing.js'
 
 // Branch order (Evm, Svm, Mvm, Stellar) is kept identical across `TokenFor`,
 // `NativeFor` and `CurrencyFor` so TypeScript can relate the conditional types
@@ -76,26 +77,48 @@ export type NativeFor<
     ? SvmNative<Metadata>
     : never
 
-export type AddressFor<TChainId extends ChainId> = TChainId extends EvmChainId
-  ? EvmAddress
+// A single conditional shared by the address types below. It takes the already
+// resolved address types, so TypeScript can prove that the `'n'` variant is
+// assignable to the `'u'` variant even for a generic `TChainId`.
+export type SelectByChain<
+  TChainId extends ChainId,
+  TEvm,
+  TMvm,
+  TSvm,
+  TStellar,
+> = TChainId extends EvmChainId
+  ? TEvm
   : TChainId extends MvmChainId
-    ? MvmAddress
+    ? TMvm
     : TChainId extends SvmChainId
-      ? SvmAddress
+      ? TSvm
       : TChainId extends StellarChainId
-        ? StellarAddress
+        ? TStellar
         : never
 
-export type ContractAddressFor<TChainId extends ChainId> =
-  TChainId extends EvmChainId
-    ? EvmAddress
-    : TChainId extends MvmChainId
-      ? MvmAddress
-      : TChainId extends SvmChainId
-        ? SvmAddress
-        : TChainId extends StellarChainId
-          ? StellarContractAddress
-          : never
+/** MVM and SVM ignore `T`. */
+export type AddressFor<
+  TChainId extends ChainId,
+  T extends AddressCasing = 'u',
+> = SelectByChain<
+  TChainId,
+  EvmAddress<T>,
+  MvmAddress,
+  SvmAddress,
+  StellarAddress<T>
+>
+
+/** MVM and SVM ignore `T`. */
+export type ContractAddressFor<
+  TChainId extends ChainId,
+  T extends AddressCasing = 'u',
+> = SelectByChain<
+  TChainId,
+  EvmAddress<T>,
+  MvmAddress,
+  SvmAddress,
+  StellarContractAddress<T>
+>
 
 export type TxHashFor<TChainId extends ChainId> = TChainId extends EvmChainId
   ? EvmTxHash

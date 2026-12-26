@@ -1,5 +1,6 @@
-import type { Address } from 'viem'
+import type { Hex } from 'viem'
 import { EvmChainId } from '../../chain/index.js'
+import type { EvmAddress } from '../../currency/token.js'
 
 export const SUSHISWAP_V2_SUPPORTED_CHAIN_IDS = [
   EvmChainId.ARBITRUM,
@@ -66,7 +67,7 @@ export const isDeprecatedSushiSwapV2ChainId = (
 
 export const SUSHISWAP_V2_INIT_CODE_HASH: Record<
   SushiSwapV2ChainId | DeprecatedSushiSwapV2ChainId,
-  Address
+  Hex
 > = {
   [EvmChainId.ETHEREUM]:
     '0xe18a34eb0e04b04f7a0ac29a6e80748dca96319b42c54d679cb821dca90c6303',
@@ -139,7 +140,7 @@ export const SUSHISWAP_V2_INIT_CODE_HASH: Record<
 
 export const SUSHISWAP_V2_FACTORY_ADDRESS: Record<
   SushiSwapV2ChainId | DeprecatedSushiSwapV2ChainId,
-  Address
+  EvmAddress<'n'>
 > = {
   [EvmChainId.ETHEREUM]: '0xc0aee478e3658e2610c5f7a4a2e1777ce9e4f2ac',
   [EvmChainId.FANTOM]: '0xc35dadb65012ec5796536bd9864ed8773abc74c4',
@@ -170,7 +171,7 @@ export const SUSHISWAP_V2_FACTORY_ADDRESS: Record<
   [EvmChainId.KATANA]: '0x72d111b4d6f31b38919ae39779f570b747d6acd9',
   [EvmChainId.FUSE]: '0x43ea90e2b786728520e4f930d2a71a477bf2737c',
   [EvmChainId.ROBINHOOD]: '0xe52abd50ad151ecdf56427effd715e703696a6b1',
-  [EvmChainId.ARC]: '0x0e867974275Cd31C25015C2753C9d75F9f355379',
+  [EvmChainId.ARC]: '0x0e867974275cd31c25015c2753c9d75f9f355379',
   // testnets
   [EvmChainId.SEPOLIA]: '0x734583f62bb6ace3c9ba9bd5a53143ca2ce8c55a',
   [EvmChainId.TATARA]: '0xb45e53277a7e0f1d35f2a77160e91e25507f1763',
@@ -179,7 +180,7 @@ export const SUSHISWAP_V2_FACTORY_ADDRESS: Record<
 
 export const SUSHISWAP_V2_ROUTER_ADDRESS: Record<
   SushiSwapV2ChainId | DeprecatedSushiSwapV2ChainId,
-  Address
+  EvmAddress<'n'>
 > = {
   [EvmChainId.ETHEREUM]: '0xd9e1ce17f2641f24ae83637ab66a2cca9c378b9f',
   [EvmChainId.FANTOM]: '0x1b02da8cb0d097eb8d57a175b88c7d8b47997506',
@@ -210,7 +211,7 @@ export const SUSHISWAP_V2_ROUTER_ADDRESS: Record<
   [EvmChainId.KATANA]: '0x69cc349932ae18ed406eeb917d79b9b3033fb68e',
   [EvmChainId.FUSE]: '0xf4d73326c13a4fc5fd7a064217e12780e9bd62c3',
   [EvmChainId.ROBINHOOD]: '0x9a55d3d0c0f09859c7869510f53ed0a30b340766',
-  [EvmChainId.ARC]: '0x9Cb751cE2799bC90457B75A3975C1d5BD902697f',
+  [EvmChainId.ARC]: '0x9cb751ce2799bc90457b75a3975c1d5bd902697f',
   // testnets
   [EvmChainId.SEPOLIA]: '0xeabce3e74ef41fb40024a21cc2ee2f5ddc615791',
   [EvmChainId.TATARA]: '0x57bffa72db682f7eb6c132dae03ff36bbeb0c459',

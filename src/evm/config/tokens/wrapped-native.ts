@@ -1,8 +1,7 @@
-import type { Address } from 'viem'
 import { zeroAddress } from 'viem'
 import type { EvmCurrency } from '../../../evm/currency/currency.js'
 import { EvmChainId } from '../../chain/index.js'
-import { EvmToken } from '../../currency/token.js'
+import { type EvmAddress, EvmToken } from '../../currency/token.js'
 import { USDC, USDC_ADDRESS } from './tokens/USDC.js'
 import { WETH9, WETH9_ADDRESS } from './tokens/WETH9.js'
 import { WRBTC, WRBTC_ADDRESS } from './tokens/WRBTC.js'
@@ -57,7 +56,7 @@ export const WNATIVE_ADDRESS = {
   [EvmChainId.MONAD]: '0x3bd359c1119da7da1d913d1c4d2b7c461115433a',
   [EvmChainId.MEGAETH]: WETH9_ADDRESS[EvmChainId.MEGAETH],
   [EvmChainId.XLAYER]: '0xe538905cf8410324e03a5a23c1c177a474d59b2b',
-} as const satisfies Record<EvmChainId, Address>
+} as const satisfies Record<EvmChainId, EvmAddress<'n'>>
 
 export const WNATIVE = {
   [EvmChainId.ETHEREUM]: WETH9[EvmChainId.ETHEREUM],

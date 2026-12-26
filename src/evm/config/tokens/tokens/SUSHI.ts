@@ -15,7 +15,7 @@ export const SUSHI_ADDRESS = {
   [EvmChainId.BOBA]: '0x5ffccc55c0d2fd6d3ac32c26c020b3267e933f1b',
   [EvmChainId.BTTC]: '0x53c56ece35f8cab135e13d6d00499dfc7c07a92e',
   [EvmChainId.OPTIMISM]: '0x3eaeb77b03dbc0f6321ae1b72b2e9adb0f60112b',
-  [EvmChainId.FUSE]: '0x90708b20ccC1eb95a4FA7C8b18Fd2C22a0Ff9E78',
+  [EvmChainId.FUSE]: '0x90708b20ccc1eb95a4fa7c8b18fd2c22a0ff9e78',
   [EvmChainId.ROBINHOOD]: '0x0bb40d7fbae7f0c69bc5910c601987dce697d85f',
 } as const
 

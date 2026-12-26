@@ -12,21 +12,21 @@ import { assertNever } from './assert-never.js'
 
 export function getNativeAddress<TChainId extends ChainId>(
   chainId: TChainId,
-): ContractAddressFor<TChainId> {
+): ContractAddressFor<TChainId, 'n'> {
   if (isEvmChainId(chainId)) {
-    return evmNativeAddress as ContractAddressFor<TChainId>
+    return evmNativeAddress as ContractAddressFor<TChainId, 'n'>
   }
 
   if (isMvmChainId(chainId)) {
-    return mvmNativeAddress as ContractAddressFor<TChainId>
+    return mvmNativeAddress as ContractAddressFor<TChainId, 'n'>
   }
 
   if (isSvmChainId(chainId)) {
-    return svmNativeAddress as ContractAddressFor<TChainId>
+    return svmNativeAddress as ContractAddressFor<TChainId, 'n'>
   }
 
   if (isStellarChainId(chainId)) {
-    return stellarNativeAddress as ContractAddressFor<TChainId>
+    return stellarNativeAddress as ContractAddressFor<TChainId, 'n'>
   }
 
   assertNever(chainId, `getNativeAddress, unsupported chainId: ${chainId}`)

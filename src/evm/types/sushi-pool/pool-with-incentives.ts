@@ -1,6 +1,5 @@
-import type { Address } from 'viem'
 import type { EvmChainId } from '../../chain/chains.js'
-import type { EvmToken } from '../../currency/token.js'
+import type { EvmAddress, EvmToken } from '../../currency/token.js'
 import type { PoolId } from './pool-id.js'
 import type { PoolIfIncentivized } from './pool-if-incentivized.js'
 import type { PoolWithIncentiveApr } from './pool-with-aprs.js'
@@ -21,7 +20,7 @@ export type Incentive = {
   id: string
   chainId: EvmChainId
   apr: number
-  rewarderAddress: Address
+  rewarderAddress: EvmAddress<'n'>
   rewardPerDay: number
   rewardToken: EvmToken
   pid: number

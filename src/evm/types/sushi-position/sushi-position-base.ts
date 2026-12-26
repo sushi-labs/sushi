@@ -1,8 +1,8 @@
-import type { Address } from 'viem'
+import type { EvmAddress } from '../../currency/token.js'
 import type { PoolId } from '../sushi-pool/pool-id.js'
 
 export type SushiPositionBase = {
-  user: Address
+  user: EvmAddress<'n'>
   unstakedBalance: bigint
   pool: PoolId
 }
