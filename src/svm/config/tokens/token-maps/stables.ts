@@ -17,6 +17,6 @@ export function isSvmStable(currency: SvmCurrency): boolean {
   }
 
   return SVM_STABLES[currency.chainId]?.some(
-    (stable) => stable.address.toLowerCase() === currency.address.toLowerCase(),
+    (stable) => stable.address === currency.address,
   )
 }

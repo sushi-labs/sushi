@@ -1,3 +1,4 @@
+import invariant from 'tiny-invariant'
 import type { Hex } from 'viem'
 import { encodeAbiParameters, keccak256, parseAbiParameters } from 'viem/utils'
 import type { EvmChainId } from '../../../chain/chains.js'
@@ -40,22 +41,20 @@ export function computeSushiSwapV3PoolAddress(
 ): EvmAddress<'n'> {
   if (typeof params.tokenA === 'string' && typeof params.tokenB === 'string') {
     // FIXME: We shouldn't even allow sending strings into here
-    const {
-      factoryAddress,
-      tokenA,
-      tokenB,
-      fee,
-      initCodeHashManualOverride,
-      chainId,
-    } = params
+    const { factoryAddress, fee, initCodeHashManualOverride, chainId } = params
+    const tokenA = normalizeEvmAddress(params.tokenA)
+    const tokenB = normalizeEvmAddress(params.tokenB)
+    invariant(tokenA !== tokenB, 'Tokens must have different addresses')
+    const [token0, token1] =
+      tokenA < tokenB ? [tokenA, tokenB] : [tokenB, tokenA]
 
     return normalizeEvmAddress(
       getCreate2Address({
         from: factoryAddress,
         salt: keccak256(
           encodeAbiParameters(parseAbiParameters('address, address, uint24'), [
-            tokenA,
-            tokenB,
+            token0,
+            token1,
             fee,
           ]),
         ),
