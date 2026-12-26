@@ -1,5 +1,5 @@
-import type { Address } from 'viem'
 import { EvmChainId } from '../../chain/index.js'
+import type { EvmAddress } from '../../currency/token.js'
 
 /**
  * SushiSwap V4 is the CL-only Infinity deployment. It deliberately has no
@@ -30,7 +30,7 @@ export const isSushiSwapV4ChainId = (
   SUSHISWAP_V4_SUPPORTED_CHAIN_IDS.includes(chainId as SushiSwapV4ChainId)
 
 // Core
-export const SUSHISWAP_V4_VAULT: Record<SushiSwapV4ChainId, Address> = {
+export const SUSHISWAP_V4_VAULT: Record<SushiSwapV4ChainId, EvmAddress<'n'>> = {
   [EvmChainId.ARBITRUM]: '0xeb4f1e157d18b1a4d09a5207a96e17601ea354b2',
   [EvmChainId.ARC]: '0xeb4f1e157d18b1a4d09a5207a96e17601ea354b2',
   [EvmChainId.BASE]: '0xeb4f1e157d18b1a4d09a5207a96e17601ea354b2',
@@ -43,23 +43,25 @@ export const SUSHISWAP_V4_VAULT: Record<SushiSwapV4ChainId, Address> = {
   [EvmChainId.ROBINHOOD]: '0xeb4f1e157d18b1a4d09a5207a96e17601ea354b2',
 } as const
 
-export const SUSHISWAP_V4_CL_POOL_MANAGER: Record<SushiSwapV4ChainId, Address> =
-  {
-    [EvmChainId.ARBITRUM]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
-    [EvmChainId.ARC]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
-    [EvmChainId.BASE]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
-    [EvmChainId.BSC]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
-    [EvmChainId.ETHEREUM]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
-    [EvmChainId.SEPOLIA]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
-    [EvmChainId.POLYGON]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
-    [EvmChainId.UNICHAIN]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
-    [EvmChainId.WORLDCHAIN]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
-    [EvmChainId.ROBINHOOD]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
-  } as const
+export const SUSHISWAP_V4_CL_POOL_MANAGER: Record<
+  SushiSwapV4ChainId,
+  EvmAddress<'n'>
+> = {
+  [EvmChainId.ARBITRUM]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
+  [EvmChainId.ARC]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
+  [EvmChainId.BASE]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
+  [EvmChainId.BSC]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
+  [EvmChainId.ETHEREUM]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
+  [EvmChainId.SEPOLIA]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
+  [EvmChainId.POLYGON]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
+  [EvmChainId.UNICHAIN]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
+  [EvmChainId.WORLDCHAIN]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
+  [EvmChainId.ROBINHOOD]: '0x81d732702f87d2d652ae79e9f52bf44928eca210',
+} as const
 
 export const SUSHISWAP_V4_CL_PROTOCOL_FEE_CONTROLLER: Record<
   SushiSwapV4ChainId,
-  Address
+  EvmAddress<'n'>
 > = {
   [EvmChainId.ARBITRUM]: '0x6774ca40df651c3139d25f61d3b5cdbc8aec63de',
   [EvmChainId.ARC]: '0x6774ca40df651c3139d25f61d3b5cdbc8aec63de',
@@ -75,7 +77,7 @@ export const SUSHISWAP_V4_CL_PROTOCOL_FEE_CONTROLLER: Record<
 
 export const SUSHISWAP_V4_CL_POOL_MANAGER_OWNER: Record<
   SushiSwapV4ChainId,
-  Address
+  EvmAddress<'n'>
 > = {
   [EvmChainId.ARBITRUM]: '0x06c00ad14cd3ddca426980e8a2704d1ff017d90d',
   [EvmChainId.ARC]: '0x06c00ad14cd3ddca426980e8a2704d1ff017d90d',
@@ -92,7 +94,7 @@ export const SUSHISWAP_V4_CL_POOL_MANAGER_OWNER: Record<
 // Periphery
 export const SUSHISWAP_V4_CL_POSITION_DESCRIPTOR: Record<
   SushiSwapV4ChainId,
-  Address
+  EvmAddress<'n'>
 > = {
   [EvmChainId.ARBITRUM]: '0x340d5fe5dc8704e147b0cd7464cc8995cde23d6d',
   [EvmChainId.ARC]: '0x340d5fe5dc8704e147b0cd7464cc8995cde23d6d',
@@ -108,7 +110,7 @@ export const SUSHISWAP_V4_CL_POSITION_DESCRIPTOR: Record<
 
 export const SUSHISWAP_V4_CL_POSITION_MANAGER: Record<
   SushiSwapV4ChainId,
-  Address
+  EvmAddress<'n'>
 > = {
   [EvmChainId.ARBITRUM]: '0xd3d35fbc4e44523ca3cd383c1948322ddb42f644',
   [EvmChainId.ARC]: '0xd3d35fbc4e44523ca3cd383c1948322ddb42f644',
@@ -122,7 +124,10 @@ export const SUSHISWAP_V4_CL_POSITION_MANAGER: Record<
   [EvmChainId.ROBINHOOD]: '0xd3d35fbc4e44523ca3cd383c1948322ddb42f644',
 } as const
 
-export const SUSHISWAP_V4_CL_QUOTER: Record<SushiSwapV4ChainId, Address> = {
+export const SUSHISWAP_V4_CL_QUOTER: Record<
+  SushiSwapV4ChainId,
+  EvmAddress<'n'>
+> = {
   [EvmChainId.ARBITRUM]: '0x2a0819373b09ec553e7b15808f76601362b1c291',
   [EvmChainId.ARC]: '0x2a0819373b09ec553e7b15808f76601362b1c291',
   [EvmChainId.BASE]: '0x2a0819373b09ec553e7b15808f76601362b1c291',
@@ -135,7 +140,10 @@ export const SUSHISWAP_V4_CL_QUOTER: Record<SushiSwapV4ChainId, Address> = {
   [EvmChainId.ROBINHOOD]: '0x2a0819373b09ec553e7b15808f76601362b1c291',
 } as const
 
-export const SUSHISWAP_V4_CL_TICK_LENS: Record<SushiSwapV4ChainId, Address> = {
+export const SUSHISWAP_V4_CL_TICK_LENS: Record<
+  SushiSwapV4ChainId,
+  EvmAddress<'n'>
+> = {
   [EvmChainId.ARBITRUM]: '0xbb9757cb480a08730f372dfe3068a6e86f35c63a',
   [EvmChainId.ARC]: '0xbb9757cb480a08730f372dfe3068a6e86f35c63a',
   [EvmChainId.BASE]: '0xbb9757cb480a08730f372dfe3068a6e86f35c63a',

@@ -38,6 +38,17 @@ describe('StellarToken', () => {
     expect(restored.toJSON()).toEqual(serialized)
   })
 
+  it('normalizes when parsing the serialized schema', () => {
+    const parsed = serializedStellarTokenSchema().parse({
+      ...token.toJSON(),
+      address: contractAddress.toLowerCase(),
+      issuer: accountAddress.toLowerCase(),
+    })
+
+    expect(parsed.address).toBe(contractAddress)
+    expect(parsed.issuer).toBe(accountAddress)
+  })
+
   it('rejects the wrong address kind and invalid decimals', () => {
     const serialized = token.toJSON()
     expect(() =>

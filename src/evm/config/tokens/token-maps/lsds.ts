@@ -366,7 +366,5 @@ export function isLsd(currency: EvmCurrency): boolean {
     return false
   }
 
-  return LSDS[currency.chainId]?.some(
-    (lsd) => lsd.address.toLowerCase() === currency.address.toLowerCase(),
-  )
+  return LSDS[currency.chainId]?.some((lsd) => lsd.address === currency.address)
 }

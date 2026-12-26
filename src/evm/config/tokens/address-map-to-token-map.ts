@@ -1,6 +1,9 @@
-import type { Address } from 'viem'
 import type { EvmChainId } from '../../chain/index.js'
-import { EvmToken, type EvmTokenOrigin } from '../../currency/token.js'
+import {
+  type EvmAddress,
+  EvmToken,
+  type EvmTokenOrigin,
+} from '../../currency/token.js'
 
 export function addressMapToTokenMap<ChainId extends EvmChainId>(
   {
@@ -14,14 +17,14 @@ export function addressMapToTokenMap<ChainId extends EvmChainId>(
     name: string
     origin?: EvmTokenOrigin
   },
-  map: Record<ChainId, Address>,
+  map: Record<ChainId, EvmAddress<'n'>>,
 ) {
   return Object.fromEntries(
     Object.entries(map).map(([chainId, address]) => [
       Number(chainId) as ChainId,
       new EvmToken({
         chainId: Number(chainId) as EvmChainId,
-        address: address as Address,
+        address: address as EvmAddress<'n'>,
         decimals,
         symbol,
         name,

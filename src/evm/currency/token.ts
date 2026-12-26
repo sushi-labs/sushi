@@ -2,12 +2,21 @@ import invariant from 'tiny-invariant'
 import { type Address, type Hex, isAddress } from 'viem'
 import type * as z from 'zod'
 import type { CurrencyMetadata } from '../../generic/currency/currency.js'
-import { createSerializedTokenSchema } from '../../generic/currency/serialized-token.js'
+import { createNormalizedTokenSchema } from '../../generic/currency/serialized-token.js'
 import { Token } from '../../generic/currency/token.js'
+import type { AddressCasing } from '../../generic/types/address-casing.js'
 import { type EvmChainId, isEvmChainId } from '../chain/chains.js'
 import { normalizeEvmAddress } from '../utils/normalize-address.js'
 
-export type EvmAddress = Address
+/**
+ * - `'n'`: normalized (lowercase)
+ * - `'u'`: unknown casing (default)
+ *
+ * Use `normalizeEvmAddress` to get from `'u'` to `'n'`.
+ */
+export type EvmAddress<T extends AddressCasing = 'u'> = T extends 'n'
+  ? Lowercase<Address>
+  : Address
 export type EvmTxHash = Hex
 
 export function isEvmAddress(address: string): address is EvmAddress {
@@ -23,7 +32,7 @@ export type EvmTokenOrigin =
 
 export class EvmToken<
   TMetadata extends CurrencyMetadata = Record<string, unknown>,
-> extends Token<EvmChainId, EvmAddress, TMetadata> {
+> extends Token<EvmChainId, EvmAddress<'n'>, TMetadata> {
   public readonly origin: EvmTokenOrigin | undefined
 
   constructor({
@@ -45,10 +54,10 @@ export class EvmToken<
       'Tokens must be on the same chain',
     )
     invariant(
-      this.address.toLowerCase() !== other.address.toLowerCase(),
+      this.address !== other.address,
       'Tokens must have different addresses',
     )
-    return this.address.toLowerCase() < other.address.toLowerCase()
+    return this.address < other.address
   }
 
   public override wrap(): EvmToken<TMetadata> {
@@ -84,9 +93,10 @@ export const serializedEvmTokenSchema = <
 }: {
   metadata?: z.ZodType<TMetadata>
 } = {}) =>
-  createSerializedTokenSchema({
+  createNormalizedTokenSchema({
     isChainId: isEvmChainId,
     isAddress: isEvmAddress,
+    normalizeAddress: normalizeEvmAddress,
     metadata,
   })
 

@@ -250,6 +250,6 @@ export function isStable(currency: EvmCurrency): boolean {
   }
 
   return STABLES[currency.chainId]?.some(
-    (stable) => stable.address.toLowerCase() === currency.address.toLowerCase(),
+    (stable) => stable.address === currency.address,
   )
 }

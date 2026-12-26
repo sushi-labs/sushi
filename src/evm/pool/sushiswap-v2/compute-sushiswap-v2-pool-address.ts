@@ -7,6 +7,7 @@ import {
 } from '../../config/index.js'
 import type { EvmAddress, EvmToken } from '../../currency/token.js'
 import { getCreate2Address } from '../../utils/get-create-2-address.js'
+import { normalizeEvmAddress } from '../../utils/normalize-address.js'
 
 /**
  * Computes a pair address
@@ -26,24 +27,26 @@ export const computeSushiSwapV2PoolAddress = ({
   tokenA: EvmToken
   tokenB: EvmToken
   initCodeHashManualOverride?: Hex
-}): EvmAddress => {
+}): EvmAddress<'n'> => {
   const [token0, token1] = tokenA.sortsBefore(tokenB)
     ? [tokenA, tokenB]
     : [tokenB, tokenA] // does safety checks
 
   invariant(token0.chainId === token1.chainId, 'CHAIN_ID')
 
-  return getCreate2Address({
-    from: factoryAddress,
-    salt: keccak256(
-      encodePacked(
-        ['address', 'address'],
-        [token0.address, token1.address],
-      ) as Hex,
-    ),
-    bytecodeHash:
-      initCodeHashManualOverride ??
-      SUSHISWAP_V2_INIT_CODE_HASH[token0.chainId as SushiSwapV2ChainId],
-    chainId: token0.chainId,
-  }).toLowerCase() as EvmAddress
+  return normalizeEvmAddress(
+    getCreate2Address({
+      from: factoryAddress,
+      salt: keccak256(
+        encodePacked(
+          ['address', 'address'],
+          [token0.address, token1.address],
+        ) as Hex,
+      ),
+      bytecodeHash:
+        initCodeHashManualOverride ??
+        SUSHISWAP_V2_INIT_CODE_HASH[token0.chainId as SushiSwapV2ChainId],
+      chainId: token0.chainId,
+    }),
+  )
 }

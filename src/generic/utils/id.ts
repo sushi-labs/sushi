@@ -53,13 +53,13 @@ export function getIdFromChainIdAddress<
     )
   }
 
-  address = normalizeAddress(chainId, address)
+  let idAddress: string = normalizeAddress(chainId, address)
 
-  if (address === getNativeAddress(chainId) && options.translateNative) {
-    address = 'NATIVE' as AddressFor<TChainId>
+  if (idAddress === getNativeAddress(chainId) && options.translateNative) {
+    idAddress = 'NATIVE'
   }
 
-  return `${chainId}:${address}` as TTranslateNative extends true
-    ? ID<TChainId, AddressFor<TChainId> | 'NATIVE'>
-    : ID<TChainId, AddressFor<TChainId>>
+  return `${chainId}:${idAddress}` as TTranslateNative extends true
+    ? ID<TChainId, AddressFor<TChainId, 'n'> | 'NATIVE'>
+    : ID<TChainId, AddressFor<TChainId, 'n'>>
 }

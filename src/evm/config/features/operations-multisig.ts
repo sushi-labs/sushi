@@ -1,4 +1,5 @@
 import { EvmChainId } from '../../chain/index.js'
+import type { EvmAddress } from '../../currency/token.js'
 
 export const MULTISIG_CHAIN_IDS = [
   EvmChainId.ARBITRUM,
@@ -48,9 +49,9 @@ export const MULTISIG_CHAIN_IDS = [
 
 export type MultisigChainId = (typeof MULTISIG_CHAIN_IDS)[number]
 
-export const MULTISIG_ADDRESS: Record<MultisigChainId, `0x${string}`> = {
+export const MULTISIG_ADDRESS: Record<MultisigChainId, EvmAddress<'n'>> = {
   [EvmChainId.ARBITRUM]: '0x978982772b8e4055b921bf9295c0d74eb36bc54e',
-  [EvmChainId.ARC]: '0x62ea314096DBe8eC792EA40E9c69021f2ae65aaB',
+  [EvmChainId.ARC]: '0x62ea314096dbe8ec792ea40e9c69021f2ae65aab',
   [EvmChainId.AVALANCHE]: '0x09842ce338647906b686abb3b648a6457fbb25da',
   [EvmChainId.BASE]: '0xfcd4e19dd044cba929cf1eefc1c181ae4f5bece8',
   [EvmChainId.BOBA]: '0x3a131cd0a0f82c9610d7a90bbd4a924b1ccaa38e',
@@ -84,7 +85,7 @@ export const MULTISIG_ADDRESS: Record<MultisigChainId, `0x${string}`> = {
   [EvmChainId.HEMI]: '0x1410e57261bb67d662b2ed125125268d297e27f1',
   [EvmChainId.FILECOIN]: '0x1410e57261bb67d662b2ed125125268d297e27f1',
   [EvmChainId.KATANA]: '0xd304f5018e5be487f78487cfbc0c313a034f0e9e',
-  [EvmChainId.HYPEREVM]: '0x78AeC7029B9b1d3D06Cc8c3a685C8B6CBc99288e',
+  [EvmChainId.HYPEREVM]: '0x78aec7029b9b1d3d06cc8c3a685c8b6cbc99288e',
   [EvmChainId.BERACHAIN]: '0xbb0ebe7b041a456da9e2295931af31dc0f9d8ced',
   [EvmChainId.PLASMA]: '0x5bf386459cb52d4cf9dbf8e602d5f9045921375b',
   [EvmChainId.FUSE]: '0x33b6beb37837459ee84a1ffed2c6a4ca22e5f316',

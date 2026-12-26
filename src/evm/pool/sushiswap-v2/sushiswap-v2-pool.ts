@@ -1,5 +1,4 @@
 import invariant from 'tiny-invariant'
-import type { Address } from 'viem'
 import { Amount } from '../../../generic/currency/amount.js'
 import { Price } from '../../../generic/currency/price.js'
 import {
@@ -16,7 +15,7 @@ import {
   isSushiSwapV2ChainId,
   SUSHISWAP_V2_FACTORY_ADDRESS,
 } from '../../config/features/sushiswap-v2.js'
-import { EvmToken } from '../../currency/index.js'
+import { type EvmAddress, EvmToken } from '../../currency/index.js'
 import {
   InsufficientInputAmountError,
   InsufficientReservesError,
@@ -30,7 +29,10 @@ export class SushiSwapV2Pool {
   public readonly minLiquidity = 1000n
   private readonly tokenAmounts: [Amount<EvmToken>, Amount<EvmToken>]
 
-  public static getAddress(tokenA: EvmToken, tokenB: EvmToken): Address {
+  public static getAddress(
+    tokenA: EvmToken,
+    tokenB: EvmToken,
+  ): EvmAddress<'n'> {
     if (!isSushiSwapV2ChainId(tokenA.chainId)) {
       throw new Error(
         `ChainId Error: SushiSwapV2 is not available on ${

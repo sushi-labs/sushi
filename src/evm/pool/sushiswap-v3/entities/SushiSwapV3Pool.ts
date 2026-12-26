@@ -9,7 +9,7 @@ import {
   type SushiSwapV3FeeAmount,
   TICK_SPACINGS,
 } from '../../../config/index.js'
-import type { EvmToken } from '../../../currency/token.js'
+import type { EvmAddress, EvmToken } from '../../../currency/token.js'
 import { Q192 } from '../internalConstants.js'
 import { computeSushiSwapV3PoolAddress } from '../utils/computePoolAddress.js'
 import { LiquidityMath } from '../utils/liquidityMath.js'
@@ -58,7 +58,7 @@ export class SushiSwapV3Pool {
     fee: SushiSwapV3FeeAmount,
     initCodeHashManualOverride?: Hex,
     factoryAddressOverride?: Address,
-  ): Address {
+  ): EvmAddress<'n'> {
     return computeSushiSwapV3PoolAddress({
       factoryAddress:
         factoryAddressOverride ??

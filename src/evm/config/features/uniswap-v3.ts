@@ -1,4 +1,5 @@
 import { EvmChainId } from '../../chain/index.js'
+import type { EvmAddress } from '../../currency/token.js'
 
 const POOL_INIT_CODE_HASH =
   '0xe34f199b19b2b4f47f68442619d555527d244f78a3297ea89325f843f87b8b54'
@@ -108,7 +109,7 @@ export const UNISWAP_V3_INIT_CODE_HASH: Record<
 
 export const UNISWAP_V3_FACTORY_ADDRESS: Record<
   UniswapV3ChainId,
-  `0x${string}`
+  EvmAddress<'n'>
 > = {
   [EvmChainId.ETHEREUM]: '0x1f98431c8ad98523631ae4a59f267346ea31f984',
   [EvmChainId.POLYGON]: '0x1f98431c8ad98523631ae4a59f267346ea31f984',
@@ -138,5 +139,5 @@ export const UNISWAP_V3_FACTORY_ADDRESS: Record<
   [EvmChainId.XLAYER]: '0x4b2ab38dbf28d31d467aa8993f6c2585981d6804',
   [EvmChainId.MEGAETH]: '0x3a5f0cd7d62452b7f899b2a5758bfa57be0de478',
   [EvmChainId.ROBINHOOD]: '0x1f7d7550b1b028f7571e69a784071f0205fd2efa',
-  [EvmChainId.ARC]: '0xf0db7b58379503491d857dB50AC9ece64c653918',
+  [EvmChainId.ARC]: '0xf0db7b58379503491d857db50ac9ece64c653918',
 } as const

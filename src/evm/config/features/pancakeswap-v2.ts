@@ -1,4 +1,5 @@
 import { EvmChainId } from '../../chain/index.js'
+import type { EvmAddress } from '../../currency/token.js'
 
 export const PANCAKESWAP_V2_SUPPORTED_CHAIN_IDS = [
   EvmChainId.BSC,
@@ -24,7 +25,7 @@ export const isPancakeSwapV2ChainId = (
 
 export const PANCAKESWAP_V2_FACTORY_ADDRESS: Record<
   PancakeSwapV2ChainId,
-  `0x${string}`
+  EvmAddress<'n'>
 > = {
   [EvmChainId.BSC]: '0xca143ce32fe78f1f7019d7d551a6402fc5350c73',
   [EvmChainId.ETHEREUM]: '0x1097053fd2ea711dad45caccc45eff7548fcb362',

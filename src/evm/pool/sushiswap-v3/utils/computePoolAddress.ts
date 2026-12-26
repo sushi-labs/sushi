@@ -1,3 +1,4 @@
+import type { Hex } from 'viem'
 import { encodeAbiParameters, keccak256, parseAbiParameters } from 'viem/utils'
 import type { EvmChainId } from '../../../chain/chains.js'
 import {
@@ -7,11 +8,12 @@ import {
 } from '../../../config/index.js'
 import type { EvmAddress, EvmToken } from '../../../currency/token.js'
 import { getCreate2Address } from '../../../utils/get-create-2-address.js'
+import { normalizeEvmAddress } from '../../../utils/normalize-address.js'
 
 type ComputeSushiSwapV3PoolAddressParams = {
   factoryAddress: EvmAddress
   fee: SushiSwapV3FeeAmount
-  initCodeHashManualOverride?: EvmAddress | undefined
+  initCodeHashManualOverride?: Hex | undefined
 } & (
   | {
       tokenA: EvmToken
@@ -35,7 +37,7 @@ type ComputeSushiSwapV3PoolAddressParams = {
  */
 export function computeSushiSwapV3PoolAddress(
   params: ComputeSushiSwapV3PoolAddressParams,
-): EvmAddress {
+): EvmAddress<'n'> {
   if (typeof params.tokenA === 'string' && typeof params.tokenB === 'string') {
     // FIXME: We shouldn't even allow sending strings into here
     const {
@@ -47,20 +49,22 @@ export function computeSushiSwapV3PoolAddress(
       chainId,
     } = params
 
-    return getCreate2Address({
-      from: factoryAddress,
-      salt: keccak256(
-        encodeAbiParameters(parseAbiParameters('address, address, uint24'), [
-          tokenA,
-          tokenB,
-          fee,
-        ]),
-      ),
-      bytecodeHash:
-        initCodeHashManualOverride ??
-        SUSHISWAP_V3_INIT_CODE_HASH[chainId as SushiSwapV3ChainId],
-      chainId,
-    }).toLowerCase() as EvmAddress
+    return normalizeEvmAddress(
+      getCreate2Address({
+        from: factoryAddress,
+        salt: keccak256(
+          encodeAbiParameters(parseAbiParameters('address, address, uint24'), [
+            tokenA,
+            tokenB,
+            fee,
+          ]),
+        ),
+        bytecodeHash:
+          initCodeHashManualOverride ??
+          SUSHISWAP_V3_INIT_CODE_HASH[chainId as SushiSwapV3ChainId],
+        chainId,
+      }),
+    )
   }
 
   const { factoryAddress, tokenA, tokenB, fee, initCodeHashManualOverride } =
@@ -69,18 +73,20 @@ export function computeSushiSwapV3PoolAddress(
     ? [tokenA, tokenB]
     : [tokenB, tokenA] // does safety checks
 
-  return getCreate2Address({
-    from: factoryAddress,
-    salt: keccak256(
-      encodeAbiParameters(parseAbiParameters('address, address, uint24'), [
-        token0.address,
-        token1.address,
-        fee,
-      ]),
-    ),
-    bytecodeHash:
-      initCodeHashManualOverride ??
-      SUSHISWAP_V3_INIT_CODE_HASH[token0.chainId as SushiSwapV3ChainId],
-    chainId: token0.chainId,
-  }).toLowerCase() as EvmAddress
+  return normalizeEvmAddress(
+    getCreate2Address({
+      from: factoryAddress,
+      salt: keccak256(
+        encodeAbiParameters(parseAbiParameters('address, address, uint24'), [
+          token0.address,
+          token1.address,
+          fee,
+        ]),
+      ),
+      bytecodeHash:
+        initCodeHashManualOverride ??
+        SUSHISWAP_V3_INIT_CODE_HASH[token0.chainId as SushiSwapV3ChainId],
+      chainId: token0.chainId,
+    }),
+  )
 }

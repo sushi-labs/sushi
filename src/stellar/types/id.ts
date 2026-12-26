@@ -4,6 +4,6 @@ import type { StellarChainId } from '../chain/chains.js'
 
 export type StellarID<TIncludeNative extends boolean = false> = ID<
   StellarChainId,
-  StellarAddress,
+  StellarAddress<'n'>,
   TIncludeNative
 >

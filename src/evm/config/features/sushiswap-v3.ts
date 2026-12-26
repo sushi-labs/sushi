@@ -1,5 +1,6 @@
-import type { Address } from 'viem'
+import type { Hex } from 'viem'
 import { EvmChainId } from '../../chain/index.js'
+import type { EvmAddress } from '../../currency/token.js'
 
 const POOL_INIT_CODE_HASH =
   '0xe34f199b19b2b4f47f68442619d555527d244f78a3297ea89325f843f87b8b54'
@@ -38,10 +39,10 @@ export const TICK_SPACINGS: { [_amount in SushiSwapV3FeeAmount]: number } = {
 // SUSHISWAP
 export const SUSHISWAP_V3_FACTORY_ADDRESS: Record<
   SushiSwapV3ChainId | DeprecatedSushiSwapV3ChainId,
-  Address
+  EvmAddress<'n'>
 > = {
   [EvmChainId.ARBITRUM]: '0x1af415a1eba07a4986a52b6f2e7de7003d82231e',
-  [EvmChainId.ARC]: '0x7282249282902e1f99c2CB0A04230091bd30FE3A',
+  [EvmChainId.ARC]: '0x7282249282902e1f99c2cb0a04230091bd30fe3a',
   [EvmChainId.AVALANCHE]: '0x3e603c14af37ebdad31709c4f848fc6ad5bec715',
   [EvmChainId.BSC]: '0x126555dd55a39328f69400d6ae4f782bd4c34abb',
   [EvmChainId.BTTC]: '0xbbde1d67297329148fe1ed5e6b00114842728e65',
@@ -76,7 +77,7 @@ export const SUSHISWAP_V3_FACTORY_ADDRESS: Record<
 
 export const SUSHISWAP_V3_INIT_CODE_HASH: Record<
   SushiSwapV3ChainId | DeprecatedSushiSwapV3ChainId,
-  Address
+  Hex
 > = {
   [EvmChainId.ARBITRUM]: POOL_INIT_CODE_HASH,
   [EvmChainId.ARC]: POOL_INIT_CODE_HASH,
@@ -115,10 +116,10 @@ export const SUSHISWAP_V3_INIT_CODE_HASH: Record<
 
 export const SUSHISWAP_V3_POSITION_MANAGER: Record<
   SushiSwapV3ChainId | DeprecatedSushiSwapV3ChainId,
-  Address
+  EvmAddress<'n'>
 > = {
   [EvmChainId.ARBITRUM]: '0xf0cbce1942a68beb3d1b73f0dd86c8dcc363ef49',
-  [EvmChainId.ARC]: '0x287c6A19395800cD53B16368df2121F1f336A7f3',
+  [EvmChainId.ARC]: '0x287c6a19395800cd53b16368df2121f1f336a7f3',
   [EvmChainId.AVALANCHE]: '0x18350b048ab366ed601ffdbc669110ecb36016f3',
   [EvmChainId.BSC]: '0xf70c086618dcf2b1a461311275e00d6b722ef914',
   [EvmChainId.BTTC]: '0x57bffa72db682f7eb6c132dae03ff36bbeb0c459',
@@ -153,10 +154,10 @@ export const SUSHISWAP_V3_POSITION_MANAGER: Record<
 
 export const SUSHISWAP_V3_TICK_LENS: Record<
   SushiSwapV3ChainId | DeprecatedSushiSwapV3ChainId,
-  Address
+  EvmAddress<'n'>
 > = {
   [EvmChainId.ARBITRUM]: '0x8516944e89f296eb6473d79aed1ba12088016c9e',
-  [EvmChainId.ARC]: '0x1D49Ff7De7C20F4B6B224694D942A538383E9d50',
+  [EvmChainId.ARC]: '0x1d49ff7de7c20f4b6b224694d942a538383e9d50',
   [EvmChainId.AVALANCHE]: '0xddc1b5920723f774d2ec2c3c9355251a20819776',
   [EvmChainId.BSC]: '0x10c19390e1ac2fd6d0c3643a2320b0aba38e5baa',
   [EvmChainId.BTTC]: '0x1400fefd6f9b897970f00df6237ff2b8b27dc82c',
@@ -191,10 +192,10 @@ export const SUSHISWAP_V3_TICK_LENS: Record<
 
 export const SUSHISWAP_V3_QUOTER: Record<
   SushiSwapV3ChainId | DeprecatedSushiSwapV3ChainId,
-  Address
+  EvmAddress<'n'>
 > = {
   [EvmChainId.ARBITRUM]: '0x0524e833ccd057e4d7a296e3aaab9f7675964ce1',
-  [EvmChainId.ARC]: '0x475d8dAB6dEcbBf89DB860D2673F2472Fa58E5f4',
+  [EvmChainId.ARC]: '0x475d8dab6decbbf89db860d2673f2472fa58e5f4',
   [EvmChainId.AVALANCHE]: '0xb1e835dc2785b52265711e17fccb0fd018226a6e',
   [EvmChainId.BSC]: '0xb1e835dc2785b52265711e17fccb0fd018226a6e',
   [EvmChainId.BTTC]: '0x0389879e0156033202c44bf784ac18fc02edee4f',
@@ -227,33 +228,35 @@ export const SUSHISWAP_V3_QUOTER: Record<
   [EvmChainId.BOKUTO]: '0xca6fe749878841b96f620ec79638b13daad3d320',
 } as const
 
-export const SUSHISWAP_V3_POSITION_HELPER: Record<SushiSwapV3ChainId, Address> =
-  {
-    [EvmChainId.ARBITRUM]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-    [EvmChainId.ARC]: '0xE51960f1B45f1C9FB6D166E6a884F866fC70433B',
-    [EvmChainId.AVALANCHE]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-    [EvmChainId.BSC]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-    [EvmChainId.ETHEREUM]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-    [EvmChainId.FANTOM]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-    [EvmChainId.GNOSIS]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-    [EvmChainId.OPTIMISM]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-    [EvmChainId.POLYGON]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-    [EvmChainId.BOBA]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-    [EvmChainId.LINEA]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-    [EvmChainId.BASE]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-    [EvmChainId.SCROLL]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-    [EvmChainId.FILECOIN]: '0xc85C59A05EC888aa055Ec3b3A7263d173cc6E111',
-    [EvmChainId.SKALE_EUROPA]: '0x4f6086BC5bd944080EFA6Eb54f11E2b6229e7333',
-    [EvmChainId.ROOTSTOCK]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-    [EvmChainId.SONIC]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-    [EvmChainId.HEMI]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-    [EvmChainId.KATANA]: '0xc85C59A05EC888aa055Ec3b3A7263d173cc6E111',
-    [EvmChainId.ROBINHOOD]: '0x7906320f8247e36dd9b7b005c8dc740ed4ecc29d',
-    // testnets
-    [EvmChainId.SEPOLIA]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-    [EvmChainId.TATARA]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-    [EvmChainId.BOKUTO]: '0x34026A9b9Cb6DF84880C4B2f778F5965F5679c16',
-  } as const
+export const SUSHISWAP_V3_POSITION_HELPER: Record<
+  SushiSwapV3ChainId,
+  EvmAddress<'n'>
+> = {
+  [EvmChainId.ARBITRUM]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+  [EvmChainId.ARC]: '0xe51960f1b45f1c9fb6d166e6a884f866fc70433b',
+  [EvmChainId.AVALANCHE]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+  [EvmChainId.BSC]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+  [EvmChainId.ETHEREUM]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+  [EvmChainId.FANTOM]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+  [EvmChainId.GNOSIS]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+  [EvmChainId.OPTIMISM]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+  [EvmChainId.POLYGON]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+  [EvmChainId.BOBA]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+  [EvmChainId.LINEA]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+  [EvmChainId.BASE]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+  [EvmChainId.SCROLL]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+  [EvmChainId.FILECOIN]: '0xc85c59a05ec888aa055ec3b3a7263d173cc6e111',
+  [EvmChainId.SKALE_EUROPA]: '0x4f6086bc5bd944080efa6eb54f11e2b6229e7333',
+  [EvmChainId.ROOTSTOCK]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+  [EvmChainId.SONIC]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+  [EvmChainId.HEMI]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+  [EvmChainId.KATANA]: '0xc85c59a05ec888aa055ec3b3a7263d173cc6e111',
+  [EvmChainId.ROBINHOOD]: '0x7906320f8247e36dd9b7b005c8dc740ed4ecc29d',
+  // testnets
+  [EvmChainId.SEPOLIA]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+  [EvmChainId.TATARA]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+  [EvmChainId.BOKUTO]: '0x34026a9b9cb6df84880c4b2f778f5965f5679c16',
+} as const
 
 export const SUSHISWAP_V3_SUPPORTED_CHAIN_IDS = [
   EvmChainId.ARBITRUM,

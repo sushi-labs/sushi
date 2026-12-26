@@ -7,10 +7,7 @@ export function unwrapEvmToken(currency: EvmCurrency): EvmCurrency {
     return currency
   }
 
-  if (
-    currency.address.toLowerCase() ===
-    WNATIVE[currency.chainId].address.toLowerCase()
-  ) {
+  if (currency.address === WNATIVE[currency.chainId].address) {
     return EvmNative.fromChainId(currency.chainId)
   }
 

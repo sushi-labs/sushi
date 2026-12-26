@@ -1,4 +1,5 @@
 import { EvmChainId } from '../../chain/index.js'
+import type { EvmAddress } from '../../currency/token.js'
 
 const POOL_INIT_CODE_HASH =
   '0x6ce8eb472fa82df5469c6ab6d485f17c3ad13c8cd7af59b3d4a8026c5ce0f7e2'
@@ -68,7 +69,7 @@ export const PANCAKESWAP_V3_INIT_CODE_HASH: Record<
 
 export const PANCAKESWAP_V3_FACTORY_ADDRESS: Record<
   PancakeSwapV3ChainId,
-  `0x${string}`
+  EvmAddress<'n'>
 > = {
   [EvmChainId.ARBITRUM]: '0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865',
   [EvmChainId.BASE]: '0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865',
@@ -83,7 +84,7 @@ export const PANCAKESWAP_V3_FACTORY_ADDRESS: Record<
 
 export const PANCAKESWAP_V3_DEPLOYER_ADDRESS: Record<
   PancakeSwapV3ChainId,
-  `0x${string}`
+  EvmAddress<'n'>
 > = {
   [EvmChainId.ARBITRUM]: '0x41ff9aa7e16b8b1a8a8dc4f0efacd93d02d071c9',
   [EvmChainId.BASE]: '0x41ff9aa7e16b8b1a8a8dc4f0efacd93d02d071c9',
