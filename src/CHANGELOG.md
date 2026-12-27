@@ -1,5 +1,13 @@
 # sushi
 
+## 8.0.1
+
+### Patch Changes
+
+- [#572](https://github.com/sushi-labs/sushi/pull/572) [`103b7b7`](https://github.com/sushi-labs/sushi/commit/103b7b75670f2b8bc72713c291249a2c41f81938) Thanks [@LufyCZ](https://github.com/LufyCZ)! - Sort the tokens in `computeSushiSwapV3PoolAddress` when they are passed as address strings. Passing them in the wrong order returned a wrong pool address. Passing the same address twice now throws, as it already did for `EvmToken`s.
+
+  Compare addresses case-sensitively in `isSvmStable`, as Solana addresses are case-sensitive.
+
 ## 8.0.0
 
 ### Major Changes
