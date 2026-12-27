@@ -66,4 +66,35 @@ describe('#computePoolAddress', () => {
 
     expect(resultA).toEqual(resultB)
   })
+
+  describe('with address strings', () => {
+    const usdc = '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48'
+    const dai = '0x6B175474E89094C44Da98b954EedeAC495271d0F'
+    const params = {
+      factoryAddress,
+      fee: SushiSwapV3FeeAmount.LOW,
+      chainId: 1,
+    } as const
+
+    it('returns the same address as with tokens, in any order', () => {
+      const expected = '0x90b1b09a9715cadbfd9331b3a7652b24bfbefd32'
+
+      expect(
+        computeSushiSwapV3PoolAddress({ ...params, tokenA: usdc, tokenB: dai }),
+      ).toBe(expected)
+      expect(
+        computeSushiSwapV3PoolAddress({ ...params, tokenA: dai, tokenB: usdc }),
+      ).toBe(expected)
+    })
+
+    it('throws for the same token', () => {
+      expect(() =>
+        computeSushiSwapV3PoolAddress({
+          ...params,
+          tokenA: usdc,
+          tokenB: usdc,
+        }),
+      ).toThrow()
+    })
+  })
 })
