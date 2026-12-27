@@ -83,7 +83,7 @@ The `slippage` argument must be between `0` and `1`, where `0.01` means `1%`.
 
 ## LowercaseMap
 
-`LowercaseMap` lowercases keys for `get`, `has`, `set`, and `delete`.
+`LowercaseMap` lowercases keys for `get`, `has`, `set`, and `delete`. Iterating it yields keys typed as `Lowercase<K>`.
 
 ```ts twoslash
 import { LowercaseMap } from 'sushi'
