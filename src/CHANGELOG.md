@@ -1,5 +1,11 @@
 # sushi
 
+## 8.0.2
+
+### Patch Changes
+
+- [#574](https://github.com/sushi-labs/sushi/pull/574) [`ed261d9`](https://github.com/sushi-labs/sushi/commit/ed261d9fd4b1028ea3c673d9c5eb948bd6995d44) Thanks [@LufyCZ](https://github.com/LufyCZ)! - Type the keys `LowercaseMap` exposes through `keys()`, `entries()`, `forEach` and iteration as `Lowercase<K>`, matching what it stores. Lookups and inserts still accept any casing of `K` that they did before, plus the lowercase form.
+
 ## 8.0.1
 
 ### Patch Changes
